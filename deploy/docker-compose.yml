@@ -1,0 +1,11 @@
+# Fica na VPS em /opt/portfolio/docker-compose.yml
+services:
+  portfolio:
+    image: ghcr.io/eduulucas/portfolio:latest
+    container_name: portfolio
+    restart: unless-stopped
+    networks: [web]
+
+networks:
+  web:
+    external: true

@@ -1,0 +1,4 @@
+# Bloco a acrescentar no /opt/proxy/Caddyfile
+portfolio.dudxs.dev {
+	reverse_proxy portfolio:80
+}
