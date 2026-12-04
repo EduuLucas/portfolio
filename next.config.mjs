@@ -1,5 +1,4 @@
 let userConfig = undefined
-const isProd = process.env.NODE_ENV === 'production';
 
 try {
   // try to import ESM first
@@ -30,8 +29,6 @@ const nextConfig = {
     parallelServerCompiles: true,
   },
   reactStrictMode: true,
-  assetPrefix: isProd ? '/portfolio/' : '',
-  basePath: isProd ? '/portfolio' : '',
   output: "export"
 }
 
