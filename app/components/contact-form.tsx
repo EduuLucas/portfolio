@@ -4,18 +4,31 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { useLanguage } from "@/lib/i18n"
+import type React from "react"
 import { useState } from "react"
 
 export default function ContactForm() {
+  const { t } = useLanguage()
   const [pending, setPending] = useState(false)
-  const [message, setMessage] = useState("")
+  const [status, setStatus] = useState<"success" | "error" | null>(null)
 
-  async function handleSubmit(formData: FormData) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
     setPending(true)
+    setStatus(null)
     try {
-      console.log(formData)
-    } catch (error) {
-      setMessage("Something went wrong. Please try again.")
+      const response = await fetch("https://formspree.io/f/mdezkbjg", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      })
+      if (!response.ok) throw new Error(`Formspree: ${response.status}`)
+      form.reset()
+      setStatus("success")
+    } catch {
+      setStatus("error")
     } finally {
       setPending(false)
     }
@@ -23,29 +36,33 @@ export default function ContactForm() {
 
   return (
     <Card className="p-6">
-      <form action={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Campo isca: pessoas não o veem; se vier preenchido, o Formspree descarta o envio. */}
+        <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <div>
           <label htmlFor="name" className="block text-sm font-medium mb-2">
-            Nome
+            {t.name}
           </label>
           <Input id="name" name="name" required />
         </div>
         <div>
           <label htmlFor="email" className="block text-sm font-medium mb-2">
-            Email
+            {t.email}
           </label>
           <Input id="email" name="email" type="email" required />
         </div>
         <div>
           <label htmlFor="message" className="block text-sm font-medium mb-2">
-            Mensagem
+            {t.message}
           </label>
           <Textarea id="message" name="message" required />
         </div>
         <Button type="submit" className="w-full" disabled={pending}>
-          {pending ? "Enviando..." : "Enviar"}
+          {pending ? t.sending : t.send}
         </Button>
-        {message && <p className="text-sm text-center mt-4 text-muted-foreground">{message}</p>}
+        <p role="status" className="text-sm text-center text-muted-foreground">
+          {status === "success" ? t.success : status === "error" ? t.error : ""}
+        </p>
       </form>
     </Card>
   )

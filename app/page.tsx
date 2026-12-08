@@ -1,4 +1,7 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
+import { useLanguage } from "@/lib/i18n"
 import { Github, Linkedin, Mail, Twitter } from "lucide-react"
 import Link from "next/link"
 import ContactForm from "./components/contact-form"
@@ -6,6 +9,8 @@ import ProjectCard from "./components/project-card"
 import TechStack from "./components/tech-stack"
 
 export default function Page() {
+  const { language, t, toggleLanguage } = useLanguage()
+
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -16,19 +21,25 @@ export default function Page() {
             </Link>
             <nav className="flex items-center space-x-6 text-sm font-medium">
               <Link href="#about" className="transition-colors hover:text-foreground/80">
-                Sobre
+                {t.about}
               </Link>
               <Link href="#projects" className="transition-colors hover:text-foreground/80">
-                Projetos
+                {t.projects}
               </Link>
               <Link href="#contact" className="transition-colors hover:text-foreground/80">
-                Contato
+                {t.contact}
               </Link>
             </nav>
           </div>
-          <Button variant="outline" className="ml-auto">
-            Currículo
+          <Button
+            variant="ghost"
+            className="ml-auto mr-2"
+            onClick={toggleLanguage}
+            aria-label={t.switchLanguage}
+          >
+            {language === "pt" ? "EN" : "PT"}
           </Button>
+          <Button variant="outline">{t.resume}</Button>
         </div>
       </header>
 
@@ -38,11 +49,10 @@ export default function Page() {
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
                 <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
-                  Full Stack Developer
+                  {t.headline}
                 </h1>
                 <p className="mx-auto max-w-[700px] text-gray-500 md:text-xl dark:text-gray-400">
-                  Building digital experiences with modern technologies. Focused on creating elegant solutions to
-                  complex problems.
+                  {t.intro}
                 </p>
               </div>
               <div className="space-x-4">
@@ -77,29 +87,21 @@ export default function Page() {
 
         <section id="projects" className="py-12 md:py-24 lg:py-32">
           <div className="px-4 md:px-6">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center">Projetos</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center">{t.projects}</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               <ProjectCard
-                title="Qinv"
-                description="A full-stack e-commerce platform built with Next.js, Prisma, and Stripe integration."
-                image="/placeholder.svg?height=400&width=600"
-                link="https://github.com"
-                tags={["Next.js", "Prisma", "Stripe"]}
+                title="Financialize"
+                description={t.financializeDescription}
+                link="https://financialize.dudxs.dev"
+                tags={["SvelteKit", "Fastify", "SQLite", "Docker"]}
               />
               <ProjectCard
-                title="Task Management App"
-                description="A real-time task management application with team collaboration features."
-                image="/placeholder.svg?height=400&width=600"
-                link="https://github.com"
-                tags={["React", "Node.js", "Socket.io"]}
+                title={t.energyTitle}
+                description={t.energyDescription}
+                link="https://energy.dudxs.dev"
+                tags={["Python", "Tuya", "Docker"]}
               />
-              <ProjectCard
-                title="AI Chat Interface"
-                description="An AI-powered chat interface with natural language processing capabilities."
-                image="/placeholder.svg?height=400&width=600"
-                link="https://github.com"
-                tags={["OpenAI", "Next.js", "TailwindCSS"]}
-              />
+              <ProjectCard title="clone-tabnews" description={t.tabnewsDescription} tags={["Next.js", "React"]} />
             </div>
           </div>
         </section>
@@ -117,7 +119,7 @@ export default function Page() {
           <div className="px-4 md:px-6">
             <div className="mx-auto max-w-2xl">
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center">
-                Entre em contato
+                {t.contactTitle}
               </h2>
               <ContactForm />
             </div>
@@ -127,7 +129,7 @@ export default function Page() {
 
       <footer className="border-t">
         <div className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6">
-          <p className="text-xs text-gray-500 dark:text-gray-400">© 2025 Dudxs.dev. Todos os direitos reservados.</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">© 2025 Dudxs.dev. {t.rights}</p>
         </div>
       </footer>
     </div>

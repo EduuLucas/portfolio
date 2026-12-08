@@ -1,4 +1,7 @@
+"use client"
+
 import { Card } from "@/components/ui/card"
+import { useLanguage } from "@/lib/i18n"
 
 const technologies = [
   {
@@ -20,11 +23,13 @@ const technologies = [
 ]
 
 export default function TechStack() {
+  const { t } = useLanguage()
+
   return (
     <div className="grid gap-6 md:grid-cols-2">
       {technologies.map((tech) => (
         <Card key={tech.category} className="p-6">
-          <h3 className="text-lg font-semibold mb-4">{tech.category}</h3>
+          <h3 className="text-lg font-semibold mb-4">{tech.category === "Tools" ? t.tools : tech.category}</h3>
           <div className="flex flex-wrap gap-2">
             {tech.skills.map((skill) => (
               <span
