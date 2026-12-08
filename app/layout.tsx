@@ -9,8 +9,8 @@ import type React from "react" // Import React
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Dudxs.dev - Full Stack Developer",
-  description: "Full stack developer portfolio showcasing projects and skills",
+  title: "Eduardo Lucas Crispim - Engenheiro de Software",
+  description: "Portfólio de Eduardo Lucas Crispim: experiência, projetos e tecnologias.",
 }
 
 export default function RootLayout({

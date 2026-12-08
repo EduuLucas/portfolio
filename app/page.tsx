@@ -5,6 +5,8 @@ import { useLanguage } from "@/lib/i18n"
 import { Github, Linkedin, Mail, Twitter } from "lucide-react"
 import Link from "next/link"
 import ContactForm from "./components/contact-form"
+import Education from "./components/education"
+import Experience from "./components/experience"
 import ProjectCard from "./components/project-card"
 import TechStack from "./components/tech-stack"
 
@@ -23,8 +25,14 @@ export default function Page() {
               <Link href="#about" className="transition-colors hover:text-foreground/80">
                 {t.about}
               </Link>
+              <Link href="#experience" className="transition-colors hover:text-foreground/80">
+                {t.experience}
+              </Link>
               <Link href="#projects" className="transition-colors hover:text-foreground/80">
                 {t.projects}
+              </Link>
+              <Link href="#education" className="transition-colors hover:text-foreground/80">
+                {t.education}
               </Link>
               <Link href="#contact" className="transition-colors hover:text-foreground/80">
                 {t.contact}
@@ -39,7 +47,11 @@ export default function Page() {
           >
             {language === "pt" ? "EN" : "PT"}
           </Button>
-          <Button variant="outline">{t.resume}</Button>
+          <Button variant="outline" asChild>
+            <a href={language === "pt" ? "/EDUARDO_LUCAS_CURRICULO.pdf" : "/EDUARDO_LUCAS_RESUME.pdf"} download>
+              {t.resume}
+            </a>
+          </Button>
         </div>
       </header>
 
@@ -49,11 +61,14 @@ export default function Page() {
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
                 <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
-                  {t.headline}
+                  Eduardo Lucas Crispim
                 </h1>
+                <p className="text-xl font-medium md:text-2xl">{t.headline}</p>
+                <p className="text-sm text-muted-foreground">{t.location}</p>
                 <p className="mx-auto max-w-[700px] text-gray-500 md:text-xl dark:text-gray-400">
                   {t.intro}
                 </p>
+                <p className="mx-auto max-w-[700px] text-gray-500 dark:text-gray-400">{t.introMore}</p>
               </div>
               <div className="space-x-4">
                 <Link href="https://github.com/EduuLucas" target="_blank">
@@ -85,23 +100,37 @@ export default function Page() {
           </div>
         </section>
 
+        <section id="experience" className="py-12 md:py-24 lg:py-32">
+          <div className="px-4 md:px-6">
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center">{t.experience}</h2>
+            <Experience />
+          </div>
+        </section>
+
         <section id="projects" className="py-12 md:py-24 lg:py-32">
           <div className="px-4 md:px-6">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center">{t.projects}</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               <ProjectCard
                 title="Financialize"
+                image="/projects/financialize.png"
                 description={t.financializeDescription}
                 link="https://financialize.dudxs.dev"
                 tags={["SvelteKit", "Fastify", "SQLite", "Docker"]}
               />
               <ProjectCard
                 title={t.energyTitle}
+                image="/projects/energia.png"
                 description={t.energyDescription}
                 link="https://energy.dudxs.dev"
                 tags={["Python", "Tuya", "Docker"]}
               />
-              <ProjectCard title="clone-tabnews" description={t.tabnewsDescription} tags={["Next.js", "React"]} />
+              <ProjectCard
+                title="clone-tabnews"
+                image="/projects/clone-tabnews.png"
+                description={t.tabnewsDescription}
+                tags={["Next.js", "React"]}
+              />
             </div>
           </div>
         </section>
@@ -112,6 +141,13 @@ export default function Page() {
               Tech Stack
             </h2>
             <TechStack />
+          </div>
+        </section>
+
+        <section id="education" className="py-12 md:py-24 lg:py-32">
+          <div className="px-4 md:px-6">
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center">{t.education}</h2>
+            <Education />
           </div>
         </section>
 
@@ -129,7 +165,7 @@ export default function Page() {
 
       <footer className="border-t">
         <div className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6">
-          <p className="text-xs text-gray-500 dark:text-gray-400">© 2025 Dudxs.dev. {t.rights}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">© 2026 Dudxs.dev. {t.rights}</p>
         </div>
       </footer>
     </div>

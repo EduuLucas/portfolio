@@ -5,20 +5,20 @@ import { useLanguage } from "@/lib/i18n"
 
 const technologies = [
   {
-    category: "Frontend",
-    skills: ["React", "Next.js", "TypeScript", "TailwindCSS", "Redux", "GraphQL"],
+    category: "Frontend & Mobile",
+    skills: ["React", "React Native", "TypeScript", "JavaScript", "Next.js", "Vue.js", "Tailwind CSS", "React Query", "Redux", "Zustand", "Expo"],
   },
   {
     category: "Backend",
-    skills: ["Node.js", "Express", "Python", "Django", "PostgreSQL", "MongoDB"],
+    skills: ["Node.js", "Express", "Python", "Prisma", "Kafka", "WebSockets", "PostgreSQL", "MongoDB", "Redis", "Firebase"],
   },
   {
     category: "DevOps",
-    skills: ["Docker", "AWS", "CI/CD", "Git", "Linux", "Nginx"],
+    skills: ["Docker", "Kubernetes", "AWS", "CI/CD", "Nginx", "New Relic", "Datadog", "Prometheus", "Grafana"],
   },
   {
     category: "Tools",
-    skills: ["VS Code", "Postman", "Figma", "Jest", "GitHub", "Vercel"],
+    skills: ["Git", "GitHub", "GitLab", "Jest", "Jira", "Trello"],
   },
 ]
 

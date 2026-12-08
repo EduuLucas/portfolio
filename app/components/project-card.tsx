@@ -3,20 +3,25 @@
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { useLanguage } from "@/lib/i18n"
 import { ExternalLink } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 
 interface ProjectCardProps {
   title: string
   description: string
+  image: string
   link?: string
   tags: string[]
 }
 
-export default function ProjectCard({ title, description, link, tags }: ProjectCardProps) {
+export default function ProjectCard({ title, description, image, link, tags }: ProjectCardProps) {
   const { t } = useLanguage()
 
   return (
-    <Card className="flex flex-col">
+    <Card className="flex flex-col overflow-hidden">
+      <div className="relative aspect-video border-b">
+        <Image src={image} alt={title} fill className="object-cover object-top" />
+      </div>
       <CardContent className="flex-1 p-4">
         <h3 className="font-semibold text-xl mb-2">{title}</h3>
         <p className="text-sm text-muted-foreground mb-4">{description}</p>
