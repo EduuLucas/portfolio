@@ -35,32 +35,32 @@ export default function ContactForm() {
   }
 
   return (
-    <Card className="p-6">
+    <Card className="p-5 md:p-6">
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Campo isca: pessoas não o veem; se vier preenchido, o Formspree descarta o envio. */}
         <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <div>
-          <label htmlFor="name" className="block text-sm font-medium mb-2">
+          <label htmlFor="name" className="mb-2 block text-sm text-muted-foreground">
             {t.name}
           </label>
           <Input id="name" name="name" required />
         </div>
         <div>
-          <label htmlFor="email" className="block text-sm font-medium mb-2">
+          <label htmlFor="email" className="mb-2 block text-sm text-muted-foreground">
             {t.email}
           </label>
           <Input id="email" name="email" type="email" required />
         </div>
         <div>
-          <label htmlFor="message" className="block text-sm font-medium mb-2">
+          <label htmlFor="message" className="mb-2 block text-sm text-muted-foreground">
             {t.message}
           </label>
           <Textarea id="message" name="message" required />
         </div>
-        <Button type="submit" className="w-full" disabled={pending}>
+        <Button type="submit" className="w-full" size="lg" disabled={pending}>
           {pending ? t.sending : t.send}
         </Button>
-        <p role="status" className="text-sm text-center text-muted-foreground">
+        <p role="status" className={status === "error" ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>
           {status === "success" ? t.success : status === "error" ? t.error : ""}
         </p>
       </form>

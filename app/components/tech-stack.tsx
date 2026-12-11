@@ -1,6 +1,5 @@
 "use client"
 
-import { Card } from "@/components/ui/card"
 import { useLanguage } from "@/lib/i18n"
 
 const technologies = [
@@ -26,23 +25,17 @@ export default function TechStack() {
   const { t } = useLanguage()
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <dl className="max-w-3xl divide-y border-y">
       {technologies.map((tech) => (
-        <Card key={tech.category} className="p-6">
-          <h3 className="text-lg font-semibold mb-4">{tech.category === "Tools" ? t.tools : tech.category}</h3>
-          <div className="flex flex-wrap gap-2">
+        <div key={tech.category} className="grid gap-3 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+          <dt className="font-mono text-xs leading-6 text-subtle">{tech.category === "Tools" ? t.tools : tech.category}</dt>
+          <dd className="flex flex-wrap gap-x-4 gap-y-1 text-sm leading-6">
             {tech.skills.map((skill) => (
-              <span
-                key={skill}
-                className="inline-flex items-center rounded-md bg-primary/10 px-2 py-1 text-sm font-medium text-primary ring-1 ring-inset ring-primary/20"
-              >
-                {skill}
-              </span>
+              <span key={skill}>{skill}</span>
             ))}
-          </div>
-        </Card>
+          </dd>
+        </div>
       ))}
-    </div>
+    </dl>
   )
 }
-

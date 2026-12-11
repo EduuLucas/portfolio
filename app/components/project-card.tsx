@@ -1,8 +1,9 @@
 "use client"
 
-import { Card, CardContent, CardFooter } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { useLanguage } from "@/lib/i18n"
-import { ExternalLink } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -12,40 +13,44 @@ interface ProjectCardProps {
   image: string
   link?: string
   tags: string[]
+  featured?: boolean
 }
 
-export default function ProjectCard({ title, description, image, link, tags }: ProjectCardProps) {
+export default function ProjectCard({ title, description, image, link, tags, featured }: ProjectCardProps) {
   const { t } = useLanguage()
+  const host = link ? new URL(link).host : null
 
   return (
-    <Card className="flex flex-col overflow-hidden">
-      <div className="relative aspect-video border-b">
-        <Image src={image} alt={title} fill className="object-cover object-top" />
-      </div>
-      <CardContent className="flex-1 p-4">
-        <h3 className="font-semibold text-xl mb-2">{title}</h3>
-        <p className="text-sm text-muted-foreground mb-4">{description}</p>
-        <div className="flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="inline-flex items-center rounded-md bg-muted px-2 py-1 text-xs font-medium ring-1 ring-inset ring-gray-500/10"
-            >
-              {tag}
-            </span>
-          ))}
+    <Card className={cn("flex flex-col gap-6 p-2", featured && "md:col-span-2 lg:flex-row lg:items-center lg:gap-10")}>
+      <div className={cn("overflow-hidden rounded-lg border bg-muted", featured && "lg:w-[60%] lg:shrink-0")}>
+        {host && <p className="border-b px-3 py-2 font-mono text-xs leading-4 text-subtle">{host}</p>}
+        <div className="relative aspect-video">
+          <Image src={image} alt={title} fill className="object-cover object-top" />
         </div>
-      </CardContent>
-      <CardFooter className="p-4 pt-0">
+      </div>
+      <div className={cn("flex flex-1 flex-col gap-4 px-4 pb-4", featured && "lg:py-4 lg:pl-0 lg:pr-6")}>
+        <div className="space-y-2">
+          <h3 className={cn("font-medium tracking-tight", featured ? "text-2xl" : "text-xl")}>{title}</h3>
+          <p className="text-sm leading-6 text-muted-foreground">{description}</p>
+        </div>
+        <p className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-subtle">
+          {tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </p>
         {link ? (
-          <Link href={link} target="_blank" className="inline-flex items-center gap-2 text-sm hover:underline">
-            <ExternalLink className="h-4 w-4" />
+          <Link
+            href={link}
+            target="_blank"
+            className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-foreground"
+          >
             {t.visit}
+            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
           </Link>
         ) : (
-          <span className="text-sm text-muted-foreground">{t.inProgress}</span>
+          <span className="mt-auto text-sm text-subtle">{t.inProgress}</span>
         )}
-      </CardFooter>
+      </div>
     </Card>
   )
 }

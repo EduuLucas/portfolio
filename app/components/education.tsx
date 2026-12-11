@@ -1,6 +1,5 @@
 "use client"
 
-import { Card } from "@/components/ui/card"
 import { useLanguage } from "@/lib/i18n"
 import { education, languages } from "@/lib/resume"
 
@@ -8,18 +7,20 @@ export default function Education() {
   const { language, t } = useLanguage()
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <dl className="max-w-3xl divide-y border-y">
       {education.map((item) => (
-        <Card key={item.school} className="p-6">
-          <h3 className="text-lg font-semibold">{item.school}</h3>
-          <p className="text-sm text-muted-foreground">{item.course[language]}</p>
-          <p className="text-sm text-muted-foreground">{item.period[language]}</p>
-        </Card>
+        <div key={item.school} className="grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+          <dt className="font-mono text-xs leading-6 text-subtle">{item.period[language]}</dt>
+          <dd>
+            <p className="font-medium">{item.school}</p>
+            <p className="text-sm text-muted-foreground">{item.course[language]}</p>
+          </dd>
+        </div>
       ))}
-      <Card className="p-6">
-        <h3 className="text-lg font-semibold">{t.spokenLanguages}</h3>
-        <p className="text-sm text-muted-foreground">{languages.map((item) => item[language]).join(" · ")}</p>
-      </Card>
-    </div>
+      <div className="grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+        <dt className="font-mono text-xs leading-6 text-subtle">{t.spokenLanguages}</dt>
+        <dd className="text-sm text-muted-foreground">{languages.map((item) => item[language]).join(" · ")}</dd>
+      </div>
+    </dl>
   )
 }
